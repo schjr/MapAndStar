@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Map</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div>
+        <h1>Knowledge Course Map</h1>
+        <p id="studentLine" class="sub"></p>
+      </div>
+      <button id="resultBtn" class="btn secondary">View Result</button>
+    </header>
+
+    <section class="content">
+      <aside class="panel left">
+        <h2>Course Map</h2>
+        <div id="moduleMap" class="module-map"></div>
+      </aside>
+
+      <aside class="panel right">
+        <h2>Details</h2>
+        <div id="details" class="details">
+          <p>Select a module to see details.</p>
+        </div>
+        <h2>Awards</h2>
+        <div id="awards" class="awards"></div>
+      </aside>
+    </section>
+  </div>
+
+  <div id="resultModal" class="modal hidden">
+    <div class="modal-box">
+      <h2>Study Result</h2>
+      <div id="resultContent"></div>
+      <button id="closeResultBtn" class="btn">Close</button>
+    </div>
+  </div>
+
+  <canvas id="confettiCanvas" class="confetti"></canvas>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
