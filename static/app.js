@@ -72,12 +72,12 @@ function computeMapLayout(modules) {
 
 function renderModules() {
   const layout = computeMapLayout(state.modules);
-  const cellW = 220;
-  const cellH = 140;
-  const padX = 70;
-  const padY = 40;
-  const mapW = Math.max(layout.columns.length * cellW + padX * 2, 520);
-  const mapH = Math.max(layout.rows * cellH + padY * 2, 320);
+  const cellW = 200;
+  const cellH = 150;
+  const padX = 80;
+  const padY = 60;
+  const mapW = Math.max(layout.columns.length * cellW + padX * 2, 600);
+  const mapH = Math.max(layout.rows * cellH + padY * 2, 440);
 
   moduleMapEl.innerHTML = "";
   moduleMapEl.style.width = `${mapW}px`;
@@ -123,17 +123,36 @@ function renderModules() {
     if (!p) return;
     const card = document.createElement("div");
     card.className = `module-card ${module.completed ? "done" : ""} ${module.unlocked ? "" : "locked"} ${selectedModuleId === module.id ? "active" : ""}`;
-    card.style.left = `${padX + p.col * cellW + 20}px`;
-    card.style.top = `${padY + p.row * cellH + 24}px`;
-    const [text, cls] = badgeText(module);
-    card.innerHTML = `
-      <strong>${module.id}</strong>
-      <div>${module.name}</div>
-      <span class="badge ${cls}">${text}</span>
-    `;
+
+    const centerX = padX + p.col * cellW + cellW / 2 - 32.5;
+    const centerY = padY + p.row * cellH + cellH / 2 - 32.5;
+
+    card.style.left = `${centerX}px`;
+    card.style.top = `${centerY}px`;
+
+    let icon = '?';
+    let fontSize = '32px';
+    let color = '#8b7355';
+    if (module.completed) {
+      icon = '✓';
+      fontSize = '32px';
+      color = '#1a4d2e';
+    } else if (module.unlocked) {
+      const idNum = module.id.replace(/\D/g, '');
+      icon = idNum || module.id.substring(0, 3).toUpperCase();
+      fontSize = idNum && idNum.length > 2 ? '16px' : '20px';
+      color = '#2d1f13';
+    } else {
+      color = '#5d4a3a';
+    }
+
+    card.innerHTML = `<div style="font-size: ${fontSize}; font-weight: bold; line-height: 1; color: ${color};">${icon}</div>`;
+    card.title = `${module.id} - ${module.name}`;
+
     card.addEventListener("click", () => {
       selectedModuleId = module.id;
       renderDetails();
+      renderModules();
     });
     moduleMapEl.appendChild(card);
   });
